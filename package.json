@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run",
+    "assets:extract": "node tools/extract-gtc.mjs",
+    "assets": "node tools/build-assets.mjs",
+    "assets:verify": "node tools/build-assets.mjs --verify"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",

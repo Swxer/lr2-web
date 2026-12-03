@@ -23,7 +23,9 @@ dist-ssr
 *.sln
 *.sw?
 
+# Game assets stay local. Run `npm run assets` to generate public/game/.
 game-data/
+public/game/
 *.gtc
 *.GTC
 *.bin
