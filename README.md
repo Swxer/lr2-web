@@ -10,10 +10,11 @@ copyrighted game data is distributed with this repository.
 | --- | --- |
 | GTC archive extraction | ✅ `npm run assets` unpacks all 5,767 files |
 | Asset catalog | ✅ `public/game/manifest.json` |
+| Format recon | ✅ TDF, MIP, WRL and MDL2/GEO1 decoded — see [`docs/formats.md`](docs/formats.md) |
 | Save system | ✅ local autosave, download, import, versioned JSON |
-| App shell | ✅ title + garage screens |
-| Sandy Bay track loader | 🚧 next milestone |
-| Race physics / AI | 🚧 next milestone |
+| App shell | ✅ title, garage and race select screens |
+| Sandy Bay tracks | ✅ four circuits, terrain, scenery, road, checkpoints |
+| Race physics / AI | ✅ arcade handling, four-car races, laps, results |
 
 ## Getting started
 
@@ -30,8 +31,9 @@ Requires **Node.js 20+** and a copy of the game's install files.
    npm run assets
    ```
 
-   This writes `game-data/extracted/` and `public/game/manifest.json`. Both are
-   gitignored.
+   This writes `game-data/extracted/` plus the browser assets in
+   `public/game/` (terrain, models, textures, world metadata and the manifest).
+   Both directories are gitignored.
 3. Start the dev server:
 
    ```bash
@@ -49,6 +51,33 @@ Other scripts:
 
 If assets are missing the site still runs in a limited mode and shows an
 "Assets not built" badge.
+
+## Racing
+
+Start a game, open the garage and choose **Choose track**. Sandy Bay currently has
+four circuits built from the original AI paths, checkpoints and start grids:
+
+| Track | Character |
+| --- | --- |
+| Cove Circuit | A tight seaside loop through the harbour |
+| Beach Sprint | Flat out along the beach with wide sweeping turns |
+| Dune Pass | Long dune switchbacks and a climb through the rocks |
+| Island Grand Prix | The full island circuit |
+
+Controls:
+
+| Key | Action |
+| --- | --- |
+| `W` / `↑` | Accelerate |
+| `S` / `↓` | Brake and reverse |
+| `A` `D` / `←` `→` | Steer |
+| `Space` | Handbrake |
+| `R` | Reset to the nearest point on the track |
+| `Esc` | Not bound; use the on-screen **Quit** button |
+
+Checkpoints must be passed in order. Cross the start/finish gate after all
+checkpoints to complete a lap; finish two laps to record a result. Winning a race
+for the first time awards a gold brick, and your best lap is written to the save.
 
 ## Save files
 
@@ -89,10 +118,14 @@ newer `version` are rejected.
 ```
 tools/
   extract-gtc.mjs      GTC/ATD archive extractor (port of UNGTC, GPL-3.0)
-  build-assets.mjs     asset catalog + (future) format conversion
+  build-assets.mjs     extracted data -> runtime world, terrain, models, textures
+  inspect-formats.mjs  read-only format recon / mesh + texture export
+  lib/                 TDF, MIP, MDL2/GEO1, WRL and PNG helpers
+docs/
+  formats.md           confirmed binary layouts (GTC, MIP, TDF, MDL2, WRL)
 src/
-  app.ts               screens, navigation, save flows
-  engine/              Three.js scene helpers
+  app.ts               screens, navigation, save + race flows
+  engine/              garage turntable and Sandy Bay race scene
   save/                schema, storage, import/export, tests
   style.css            UI theme
 game-data/             your game files (gitignored)
